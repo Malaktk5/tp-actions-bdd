@@ -20,4 +20,7 @@ def get_student(conn, name):
 
 
 def average_grade(conn):
-    raise NotImplementedError
+    with conn.cursor() as cur:
+        cur.execute("SELECT AVG(grade) FROM students;")
+        result = cur.fetchone()[0]
+    return float(result) if result is not None else 0.0
