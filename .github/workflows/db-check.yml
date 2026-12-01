@@ -1,0 +1,16 @@
+name: DB Check
+
+on: [push]
+
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PostgreSQL database
+        run: bash db/setup.sh
+
+      - name: Query students table
+        run: PGPASSWORD=postgres psql -h localhost -U postgres -d tp -c "SELECT * FROM students;"
